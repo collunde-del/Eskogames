@@ -791,7 +791,8 @@
 
   <!-- Firebase Cloud Backend -->
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import { getAnalytics, isSupported as isAnalyticsSupported } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js';
     import {
       getAuth,
       signInAnonymously,
@@ -799,19 +800,19 @@
       onAuthStateChanged,
       GoogleAuthProvider,
       signInWithPopup
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import { getDatabase, ref as rRef, set as rSet, update as rUpdate, remove as rRemove, onValue, onDisconnect, get as rGet } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js';
-    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, increment, arrayUnion, arrayRemove, deleteDoc, getDocs, query, where, runTransaction } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+    import { getDatabase, ref as rRef, set as rSet, update as rUpdate, remove as rRemove, onValue, onDisconnect, get as rGet } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
+    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, increment, arrayUnion, arrayRemove, deleteDoc, getDocs, query, where, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
     // Your Firebase project (web API keys are public by design; Firestore rules are what protect the data)
     const ESKO_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyA2yReDhGTnUdevt5ROPkhZNWOdTXiIuSM",
-      authDomain: "eskogames-140c7.firebaseapp.com",
-      projectId: "eskogames-140c7",
-      storageBucket: "eskogames-140c7.firebasestorage.app",
-      messagingSenderId: "1031691801973",
-      appId: "1:1031691801973:web:81d8de120858b65b836f3c",
-      databaseURL: "https://eskogames-140c7-default-rtdb.firebaseio.com"
+      apiKey: "AIzaSyDWdt0cEltjoWhfby08t6_5g1kVbnyIqPA",
+      authDomain: "eskogames-official.firebaseapp.com",
+      projectId: "eskogames-official",
+      storageBucket: "eskogames-official.firebasestorage.app",
+      messagingSenderId: "769914268309",
+      appId: "1:769914268309:web:089494b736c00fd64ec99c",
+      measurementId: "G-0BZ4C5VP1Y"
     };
     let db = null;
     let rtdb = null;
@@ -830,6 +831,7 @@
       try {
         const firebaseConfig = (typeof __firebase_config !== 'undefined') ? JSON.parse(__firebase_config) : ESKO_FIREBASE_CONFIG;
         const app = initializeApp(firebaseConfig);
+        try { if (await isAnalyticsSupported()) getAnalytics(app); } catch (analyticsError) { console.warn('Firebase Analytics unavailable:', analyticsError); }
         firebaseAuth = getAuth(app);
         db = getFirestore(app);
         try { rtdb = getDatabase(app); } catch (e) { rtdb = null; }
@@ -1517,18 +1519,18 @@
         }
 
         const [appSdk, authSdk] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js')
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')
         ]);
 
         const config = {
-          apiKey: "AIzaSyA2yReDhGTnUdevt5ROPkhZNWOdTXiIuSM",
-          authDomain: "eskogames-140c7.firebaseapp.com",
-          projectId: "eskogames-140c7",
-          storageBucket: "eskogames-140c7.firebasestorage.app",
-          messagingSenderId: "1031691801973",
-          appId: "1:1031691801973:web:81d8de120858b65b836f3c",
-          databaseURL: "https://eskogames-140c7-default-rtdb.firebaseio.com"
+          apiKey: "AIzaSyDWdt0cEltjoWhfby08t6_5g1kVbnyIqPA",
+          authDomain: "eskogames-official.firebaseapp.com",
+          projectId: "eskogames-official",
+          storageBucket: "eskogames-official.firebasestorage.app",
+          messagingSenderId: "769914268309",
+          appId: "1:769914268309:web:089494b736c00fd64ec99c",
+          measurementId: "G-0BZ4C5VP1Y"
         };
 
         const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(config);
